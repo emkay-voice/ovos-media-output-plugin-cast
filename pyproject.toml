@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-media-output-plugin-cast"
+version = "0.1.0a1"
+description = "Chromecasts and DLNA renderers as the house's speakers for OpenVoiceOS (ovos-PHAL-plugin-media-output): found on the network, \"play it in the living room\""
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "media-output", "chromecast", "dlna", "upnp", "sonos", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+    "ovos-PHAL-plugin-media-output>=0.1.0a1",
+    "ovos-utils>=0.0.38",
+    "PyChromecast>=14",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-media-output-plugin-cast"
+Issues = "https://github.com/emkay-voice/ovos-media-output-plugin-cast/issues"
+"The speakers" = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output"
+Emkay = "https://github.com/emkay-voice/emkay"
+
+[project.entry-points."opm.media.output"]
+cast = "ovos_media_output_plugin_cast:CastOutputs"
+dlna = "ovos_media_output_plugin_cast.dlna:DlnaOutputs"
+
+[tool.setuptools]
+packages = ["ovos_media_output_plugin_cast"]

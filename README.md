@@ -1,0 +1,44 @@
+# ovos-media-output-plugin-cast
+
+Chromecasts and DLNA renderers as the house's speakers, for
+[ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output):
+"play Kim Larsen in the living room" on the Nest speaker or the Sonos there.
+
+```
+pip install ovos-media-output-plugin-cast
+```
+
+**Alpha.**
+
+Two output plugins in one package:
+
+- **cast** – Chromecasts, Google and Nest speakers, TVs with Chromecast built
+  in, and cast groups, found on the network (mDNS, PyChromecast). Played with
+  the default media receiver.
+- **dlna** – DLNA/UPnP media renderers: Sonos, many receivers and TVs, found
+  with SSDP and played with AVTransport and RenderingControl. Only the
+  standard library.
+
+Either way the speaker fetches the address itself, so it must be one it can
+reach and take: plain http on the LAN works everywhere (a Chromecast won't
+take an https address with a home-made certificate – the manager's `rewrite`
+is for that).
+
+Give each speaker its room on the control panel's page "Speakers".
+
+## Configuration
+
+In the manager's `plugins`:
+
+```json
+"plugins": {
+  "cast": {"known_hosts": ["192.168.20.30"]},
+  "dlna": {"search_every": 300}
+}
+```
+
+`known_hosts`: Chromecasts mDNS doesn't reach (on another VLAN).
+
+## Part of Emkay
+
+Built for [Emkay](https://github.com/emkay-voice/emkay) Home, as plain OVOS.
