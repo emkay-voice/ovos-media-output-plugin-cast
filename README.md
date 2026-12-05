@@ -1,8 +1,10 @@
-# ovos-media-output-plugin-cast
+# <img src='icon.png' card_color='#4285F4' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-cast
 
 Chromecasts and DLNA renderers as the house's speakers, for
 [ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output):
 "play Kim Larsen in the living room" on the Nest speaker or the Sonos there.
+
+Made for [Emkay](https://emkay.ai) Home, works on any OpenVoiceOS with the speakers plugin.
 
 ```
 pip install ovos-media-output-plugin-cast
@@ -39,6 +41,8 @@ In the manager's `plugins`:
 
 `known_hosts`: Chromecasts mDNS doesn't reach (on another VLAN).
 
-## Part of Emkay
+## License
 
-Built for [Emkay](https://github.com/emkay-voice/emkay) Home, as plain OVOS.
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The Google Cast logo is a trademark of Google LLC. It is shown only to say what this plugin works with, taken from [Home Assistant's brands](https://github.com/home-assistant/brands); this plugin is not made or endorsed by them.

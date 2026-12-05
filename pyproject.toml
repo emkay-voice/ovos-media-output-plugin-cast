@@ -32,6 +32,7 @@ Homepage = "https://github.com/emkay-voice/ovos-media-output-plugin-cast"
 Issues = "https://github.com/emkay-voice/ovos-media-output-plugin-cast/issues"
 "The speakers" = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-media-output-plugin-cast/main/icon.png"
 
 [project.entry-points."opm.media.output"]
 cast = "ovos_media_output_plugin_cast:CastOutputs"
