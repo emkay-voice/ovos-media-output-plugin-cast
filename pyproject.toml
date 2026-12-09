@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-media-output-plugin-cast"
-version = "0.1.0"
+version = "0.1.1"
 description = "Chromecasts and DLNA renderers as the house's speakers for OpenVoiceOS (ovos-PHAL-plugin-media-output): found on the network, \"play it in the living room\""
 readme = "README.md"
 license = {text = "Apache-2.0"}

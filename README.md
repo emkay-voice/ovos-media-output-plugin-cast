@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#4285F4' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-cast
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-media-output-plugin-cast/main/icon.png' card_color='#4285F4' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-cast
 
 Chromecasts and DLNA renderers as the house's speakers, for
 [ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output):
