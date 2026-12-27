@@ -85,3 +85,15 @@ def test_found_then_played(plugin):
 def test_radio_is_live(plugin):
     plugin.play(str(ID), "http://10.0.0.5:8395/radio", {})
     assert plugin.made[0].media_controller.calls[0][3]["stream_type"] == "LIVE"
+
+
+def test_a_film_on_a_screen(plugin):
+    info = plugin.browser.devices[ID]
+    assert "video" not in plugin.outputs()[0]
+    info.cast_type = "cast"
+    assert plugin.outputs()[0]["video"] is True
+    plugin.play(str(ID), "https://x/a.mp4", {"title": "Film", "artist": "Someone", "video": True, "start": 90, "duration": 600})
+    _, url, kind, kw = plugin.made[-1].media_controller.calls[-1]
+    assert (url, kind, kw["current_time"], kw["stream_type"]) == ("https://x/a.mp4", "video/mp4", 90, "BUFFERED")
+    assert kw["metadata"] == {"metadataType": 1, "title": "Film", "subtitle": "Someone"}
+    assert content_type("https://x/live/index.m3u8?a=1", {"video": True}) == "application/x-mpegURL"
