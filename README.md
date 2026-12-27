@@ -28,18 +28,37 @@ is for that).
 
 Give each speaker its room on the control panel's page "Speakers".
 
-## Configuration
+## Without the control panel
 
-In the manager's `plugins`:
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-media-output` → `plugins` → `cast`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `known_hosts` | `[]` | Addresses of Chromecasts that aren't found by themselves, on another part of the network (VLAN) |
+| `enabled` | `true` | The plugin itself. `false` turns it off |
+
+For example, a Chromecast on another VLAN:
 
 ```json
-"plugins": {
-  "cast": {"known_hosts": ["192.168.20.30"]},
-  "dlna": {"search_every": 300}
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-media-output": {
+      "plugins": {
+        "cast": {
+          "known_hosts": [
+            "192.168.20.30"
+          ]
+        }
+      }
+    }
+  }
 }
 ```
 
-`known_hosts`: Chromecasts mDNS doesn't reach (on another VLAN).
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
+
+DLNA speakers have a part of their own beside `cast`, `dlna`, with `enabled` and
+`search_every` (`300`): seconds between looking for speakers.
 
 ## Questions and ideas
 
