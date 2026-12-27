@@ -27,6 +27,7 @@ CONNECT_SECONDS = 10
 #: the audio types by ending (not every system's mimetypes knows flac or opus)
 AUDIO = {".mp3": "audio/mpeg", ".flac": "audio/flac", ".ogg": "audio/ogg", ".oga": "audio/ogg",
          ".opus": "audio/ogg", ".m4a": "audio/mp4", ".aac": "audio/aac", ".wav": "audio/wav"}
+VIDEO = {".mp4": "video/mp4", ".m4v": "video/mp4", ".webm": "video/webm", ".m3u8": "application/x-mpegURL"}
 
 
 def content_type(uri: str, meta: dict[str, Any]) -> str:
@@ -34,6 +35,8 @@ def content_type(uri: str, meta: dict[str, Any]) -> str:
     if meta.get("mime"):
         return str(meta["mime"])
     path = urlparse(uri).path.lower()
+    if meta.get("video"):
+        return next((mime for ending, mime in VIDEO.items() if path.endswith(ending)), "video/mp4")
     for ending, mime in AUDIO.items():
         if path.endswith(ending):
             return mime
@@ -42,9 +45,11 @@ def content_type(uri: str, meta: dict[str, Any]) -> str:
 
 
 def cast_metadata(meta: dict[str, Any]) -> dict[str, Any]:
-    """The default receiver's music track metadata."""
-    data: dict[str, Any] = {"metadataType": 3}
-    for ours, theirs in (("title", "title"), ("artist", "artist"), ("album", "albumName")):
+    """The default receiver's music track metadata, or a film's."""
+    data: dict[str, Any] = {"metadataType": 1 if meta.get("video") else 3}
+    names = (("title", "title"), ("artist", "subtitle")) if meta.get("video") else \
+        (("title", "title"), ("artist", "artist"), ("album", "albumName"))
+    for ours, theirs in names:
         if meta.get(ours):
             data[theirs] = str(meta[ours])
     if meta.get("image"):
@@ -91,6 +96,8 @@ class CastOutputs(OutputPlugin):
         out = []
         for uuid, info in self._infos().items():
             item = {"id": str(uuid), "name": info.friendly_name or info.model_name or str(uuid)}
+            if getattr(info, "cast_type", None) == "cast":       # else a speaker ("audio") or a group
+                item["video"] = True
             cast = self.casts.get(str(uuid))
             if cast is not None:
                 item.update(self._now(cast))
@@ -131,7 +138,7 @@ class CastOutputs(OutputPlugin):
                 uri, content_type(uri, meta), title=meta.get("title") or None,
                 thumb=meta.get("image") or None,
                 stream_type="BUFFERED" if meta.get("duration") else "LIVE",
-                metadata=cast_metadata(meta))
+                metadata=cast_metadata(meta), **({"current_time": meta["start"]} if meta.get("start") else {}))
             cast.media_controller.block_until_active(timeout=CONNECT_SECONDS)
         except Exception as e:
             raise OutputError("failed", str(e)) from e
